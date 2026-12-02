@@ -3,7 +3,11 @@ framework:
     secret: '%env(APP_SECRET)%'
 
     # Note that the session will be started ONLY if you read or write from it.
-    session: true
+    # Nombre de cookie propio: este sistema corre bajo el mismo dominio que SIA,
+    # Informe-plan y otros (tic.matmor.unam.mx) — sin esto, todos usan PHPSESSID
+    # con path=/ y se pisan la sesión entre sí.
+    session:
+        name: CONVOCATORIA_SESS
 
     #esi: true
     #fragments: true
