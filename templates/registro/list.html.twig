@@ -65,14 +65,11 @@
                 <div class="modal-body">
                     <div class="row">
                         <div class="col-sm-12">
-                            {% set total = 0 %}
-                            {% for registro in registros %}
-                                {{ registro.mail }},
-                                {% set total = total + 1 %}
-                            {% endfor %}
+                            {% set emails = registros|map(registro => registro.mail) %}
+                            {{ emails|join(', ') }}
                         </div>
                     </div>
-                    <br><strong>{{ total }} registros</strong>
+                    <br><strong>{{ emails|length }} registros</strong>
                 </div>
                 <div class="modal-footer">
                     <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
@@ -91,24 +88,22 @@
                 <div class="modal-body">
                     <div class="row">
                         <div class="col-sm-12">
-                            {% set total = 0 %}
+                            {% set emails = [] %}
                             {% for registro in registros %}
                                 {% if registro.ref1mail and not registro.ref1recomName %}
-                                    {{ registro.ref1mail }},
-                                    {% set total = total + 1 %}
+                                    {% set emails = emails|merge([registro.ref1mail]) %}
                                 {% endif %}
                                 {% if registro.ref2mail and not registro.ref2recomName %}
-                                    {{ registro.ref2mail }},
-                                    {% set total = total + 1 %}
+                                    {% set emails = emails|merge([registro.ref2mail]) %}
                                 {% endif %}
                                 {% if registro.ref3mail and not registro.ref3recomName %}
-                                    {{ registro.ref3mail }},
-                                    {% set total = total + 1 %}
+                                    {% set emails = emails|merge([registro.ref3mail]) %}
                                 {% endif %}
                             {% endfor %}
+                            {{ emails|join(', ') }}
                         </div>
                     </div>
-                    <br><strong>{{ total }} recomendaciones pendientes</strong>
+                    <br><strong>{{ emails|length }} recomendaciones pendientes</strong>
                 </div>
                 <div class="modal-footer">
                     <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
